@@ -1,16 +1,23 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Search, User, ShoppingBag } from 'lucide-react';
+import { Search, User, ShoppingBag, ShieldCheck, Menu, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
   const [location] = useLocation();
   const { itemCount } = useCart();
+  const { user, isAdmin } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
     { name: 'HOME', path: '/' },
     { name: 'PRODUCTS', path: '/products' },
     { name: 'CONTACT', path: '/contact' },
   ];
+
+  // Tentukan tujuan link ikon user
+  const profileLink = !user ? '/login' : isAdmin ? '/admin' : '/profil';
 
   return (
     <nav className="w-full bg-white border-b border-gray-200 sticky top-0 z-50">
@@ -25,7 +32,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Nav Links */}
+          {/* Nav Links — Desktop */}
           <div className="hidden md:flex space-x-10">
             {navLinks.map((link) => {
               const isActive = location === link.path;
@@ -47,15 +54,20 @@ export default function Navbar() {
           </div>
 
           {/* Icons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <button className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black text-black hover:text-white transition-colors">
               <Search className="w-5 h-5" />
             </button>
             <Link 
-              href="/login" 
-              className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black text-black hover:text-white transition-colors"
+              href={profileLink} 
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                isAdmin 
+                  ? 'bg-black text-emerald-400 hover:bg-gray-800' 
+                  : 'hover:bg-black text-black hover:text-white'
+              }`}
+              title={isAdmin ? 'Dashboard Admin' : user ? 'Profil Saya' : 'Login'}
             >
-              <User className="w-5 h-5 hover:text-white transition-colors" />
+              {isAdmin ? <ShieldCheck className="w-5 h-5" /> : <User className="w-5 h-5" />}
             </Link>
             <Link 
             href="/cart" 
@@ -67,7 +79,43 @@ export default function Navbar() {
                 </span>
               )}
             </Link>
+
+            {/* Hamburger — Mobile only */}
+            <button
+              className="md:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-black text-black hover:text-white transition-colors"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-gray-100 ${
+          mobileMenuOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0 border-t-0'
+        }`}
+      >
+        <div className="px-4 py-3 space-y-1 bg-white">
+          {navLinks.map((link) => {
+            const isActive = location === link.path;
+            return (
+              <Link
+                key={link.path}
+                href={link.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-4 py-3 rounded-xl text-sm font-bold tracking-widest transition-colors ${
+                  isActive
+                    ? 'bg-black text-white'
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-black'
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </nav>
