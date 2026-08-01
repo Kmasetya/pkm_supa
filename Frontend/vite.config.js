@@ -8,4 +8,5 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  assetsInclude: ['**/*.m4a', '**/*.ogg', '**/*.mp3', '**/*.wav'],
 })

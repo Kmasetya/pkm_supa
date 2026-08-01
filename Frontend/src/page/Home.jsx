@@ -1,16 +1,12 @@
 import { Link } from 'wouter';
 import { products } from '../data/products';
 import ProductCard from '../components/ProductCard';
-import Home1 from '../assets/Home.png'
 import Home2 from '../assets/1.jpg'
-import Home3 from '../assets/2.jpg'
 import Home4 from '../assets/3.jpg'
-import Home5 from '../assets/4.jpg'
-
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
   const categories = [
-    { name: 'Top Outer', image: Home3 },
+    { name: 'Gelas', image: '/5.jpg' },
     { name: 'Skirt Outer', image: Home4 },
     { name: 'Tie Outer', image: Home2 },
   ];  
@@ -21,7 +17,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative w-full h-[600px] md:h-[700px] bg-gray-800 flex items-center justify-center overflow-hidden">
         <img 
-          src={Home1} 
+          src="/landing.jpg"
           alt="SLB Anugerah Karanganyar Hero" 
           className="absolute inset-0 w-full h-full object-cover opacity-40"
         />

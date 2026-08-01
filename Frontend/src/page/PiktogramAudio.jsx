@@ -1,14 +1,41 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'wouter';
-import admin from '../assets/audio/admin.ogg';
 
+// Import file audio rekaman voice (.ogg)
+import audioDashboard from '../assets/audio/Dasboard admin.ogg';
+import audioPanduan from '../assets/audio/panduan.ogg';
+import audioKeluar from '../assets/audio/keluar.ogg';
+import audioAdminVerified from '../assets/audio/admin terverifikasi.ogg';
+import audioTambah from '../assets/audio/tambah produk.ogg';
+import audioUbah from '../assets/audio/ubah atau edit.ogg';
+import audioHapus from '../assets/audio/hapus produk.ogg';
+import audioDaftarProduk from '../assets/audio/daftar produk.ogg';
+import audioTidakAdaProduk from '../assets/audio/belum ada produk.ogg';
+import audioNamaProduk from '../assets/audio/nama produk.ogg';
+import audioHarga from '../assets/audio/harga.ogg';
+import audioKategori from '../assets/audio/kategori.ogg';
+import audioFoto from '../assets/audio/foto produk.ogg';
+import audioDeskripsi from '../assets/audio/deskripsi.ogg';
+import audioSimpan from '../assets/audio/simpan.ogg';
+import audioBatal from '../assets/audio/batal.ogg';
+import audioCari from '../assets/audio/cari produk.ogg';
+import audioWhatsapp from '../assets/audio/Nomor WhatsApp.ogg';
+import audioSimpanWa from '../assets/audio/simpan no wa.ogg';
+import audioTersimpan from '../assets/audio/tersimpan.ogg';
+import audioLoading from '../assets/audio/memuat.ogg';
+import audioGambarProduk from '../assets/audio/gambar produk.ogg';
+import audioAksi from '../assets/audio/aksi-tombol.ogg';
+import audioProfilAdmin from '../assets/audio/akun admin.ogg';
+import audioFotoDipilih from '../assets/audio/foto dipilih.ogg';
+import audioTokoHeader from '../assets/audio/toko sobat.ogg';
 
 // =====================================================================
 // DATA PIKTOGRAM AUDIO - HALAMAN ADMIN PIXTOGRAM
 // Setiap ikon memiliki:
 //   - emoji: simbol visual
-//   - label: nama singkat (ditampilkan di bawah ikon, teks kecil)
-//   - audio: teks yang akan dibacakan (skrip audio lengkap)
+//   - label: nama singkat
+//   - audio: file audio rekaman (.m4a) / teks fallback
+//   - teks: skrip teks bacaan untuk referensi
 //   - kategori: pengelompokan
 // =====================================================================
 const PIKTOGRAM_DATA = [
@@ -19,7 +46,7 @@ const PIKTOGRAM_DATA = [
     label: 'Dashboard Admin',
     kategori: 'Navigasi',
     warna: 'indigo',
-    audio: admin,
+    audio: audioDashboard,
     teks: 'Ini adalah Halaman Dashboard Admin. Di halaman ini, kamu bisa mengatur semua produk yang dijual di toko Sobat Piko.',
   },
   {
@@ -28,7 +55,7 @@ const PIKTOGRAM_DATA = [
     label: 'Panduan',
     kategori: 'Navigasi',
     warna: 'blue',
-    audio: 'Panduan halaman ini. Lihat gambar dan simbol di bawah untuk mengetahui fungsi setiap tombol yang ada di halaman admin.',
+    audio: audioPanduan,
     teks: 'Panduan halaman ini. Lihat gambar dan simbol di bawah untuk mengetahui fungsi setiap tombol yang ada di halaman admin.',
   },
   {
@@ -37,7 +64,7 @@ const PIKTOGRAM_DATA = [
     label: 'Keluar',
     kategori: 'Navigasi',
     warna: 'red',
-    audio: 'Tombol Keluar. Tekan tombol ini untuk keluar dari halaman admin dan kembali ke halaman login.',
+    audio: audioKeluar,
     teks: 'Tombol Keluar. Tekan tombol ini untuk keluar dari halaman admin dan kembali ke halaman login.',
   },
   {
@@ -46,7 +73,7 @@ const PIKTOGRAM_DATA = [
     label: 'Admin Terverifikasi',
     kategori: 'Navigasi',
     warna: 'green',
-    audio: 'Admin Terverifikasi. Tanda ini menunjukkan bahwa kamu sudah masuk sebagai admin yang sah dan bisa mengelola produk.',
+    audio: audioAdminVerified,
     teks: 'Admin Terverifikasi. Tanda ini menunjukkan bahwa kamu sudah masuk sebagai admin yang sah dan bisa mengelola produk.',
   },
 
@@ -57,7 +84,7 @@ const PIKTOGRAM_DATA = [
     label: 'Tambah Produk',
     kategori: 'Produk',
     warna: 'emerald',
-    audio: 'Tombol Tambah Produk Baru. Tekan tombol ini untuk menambahkan barang baru ke dalam toko. Kamu perlu mengisi nama produk, harga, kategori, foto, dan keterangan produk.',
+    audio: audioTambah,
     teks: 'Tombol Tambah Produk Baru. Tekan tombol ini untuk menambahkan barang baru ke dalam toko. Kamu perlu mengisi nama produk, harga, kategori, foto, dan keterangan produk.',
   },
   {
@@ -66,7 +93,7 @@ const PIKTOGRAM_DATA = [
     label: 'Ubah atau Edit',
     kategori: 'Produk',
     warna: 'blue',
-    audio: 'Tombol Ubah atau Edit Produk. Tekan tombol ini untuk mengubah informasi produk yang sudah ada, seperti nama, harga, atau foto produk.',
+    audio: audioUbah,
     teks: 'Tombol Ubah atau Edit Produk. Tekan tombol ini untuk mengubah informasi produk yang sudah ada, seperti nama, harga, atau foto produk.',
   },
   {
@@ -75,7 +102,7 @@ const PIKTOGRAM_DATA = [
     label: 'Hapus Produk',
     kategori: 'Produk',
     warna: 'red',
-    audio: 'Tombol Hapus Produk. Tekan tombol ini untuk menghapus atau membuang produk dari toko. Hati-hati, produk yang sudah dihapus tidak bisa dikembalikan.',
+    audio: audioHapus,
     teks: 'Tombol Hapus Produk. Tekan tombol ini untuk menghapus atau membuang produk dari toko. Hati-hati, produk yang sudah dihapus tidak bisa dikembalikan.',
   },
   {
@@ -84,7 +111,7 @@ const PIKTOGRAM_DATA = [
     label: 'Daftar Produk',
     kategori: 'Produk',
     warna: 'violet',
-    audio: 'Daftar Produk. Di sini kamu bisa melihat semua barang yang dijual di toko. Setiap baris menampilkan foto, nama, kategori, dan harga produk.',
+    audio: audioDaftarProduk,
     teks: 'Daftar Produk. Di sini kamu bisa melihat semua barang yang dijual di toko. Setiap baris menampilkan foto, nama, kategori, dan harga produk.',
   },
   {
@@ -93,7 +120,7 @@ const PIKTOGRAM_DATA = [
     label: 'Belum Ada Produk',
     kategori: 'Produk',
     warna: 'gray',
-    audio: 'Belum ada produk. Toko kamu masih kosong. Tekan tombol tambah produk baru untuk mulai menambahkan barang ke toko.',
+    audio: audioTidakAdaProduk,
     teks: 'Belum ada produk. Toko kamu masih kosong. Tekan tombol tambah produk baru untuk mulai menambahkan barang ke toko.',
   },
 
@@ -104,7 +131,7 @@ const PIKTOGRAM_DATA = [
     label: 'Nama Produk',
     kategori: 'Formulir',
     warna: 'amber',
-    audio: 'Kolom Nama Produk. Ketikkan nama barang yang ingin kamu jual. Contohnya, Kerajinan Tangan Poci, atau Tas Anyaman Bambu.',
+    audio: audioNamaProduk,
     teks: 'Kolom Nama Produk. Ketikkan nama barang yang ingin kamu jual. Contohnya, Kerajinan Tangan Poci, atau Tas Anyaman Bambu.',
   },
   {
@@ -113,7 +140,7 @@ const PIKTOGRAM_DATA = [
     label: 'Harga (Rp)',
     kategori: 'Formulir',
     warna: 'green',
-    audio: 'Kolom Harga dalam Rupiah. Masukkan harga jual produk. Contohnya, lima puluh ribu rupiah, ketik angka 50000.',
+    audio: audioHarga,
     teks: 'Kolom Harga dalam Rupiah. Masukkan harga jual produk. Contohnya, lima puluh ribu rupiah, ketik angka 50000.',
   },
   {
@@ -122,7 +149,7 @@ const PIKTOGRAM_DATA = [
     label: 'Kategori',
     kategori: 'Formulir',
     warna: 'cyan',
-    audio: 'Kolom Kategori. Tulis jenis atau kelompok barang ini. Contohnya, Kerajinan, Makanan, Minuman, atau Pakaian.',
+    audio: audioKategori,
     teks: 'Kolom Kategori. Tulis jenis atau kelompok barang ini. Contohnya, Kerajinan, Makanan, Minuman, atau Pakaian.',
   },
   {
@@ -131,7 +158,7 @@ const PIKTOGRAM_DATA = [
     label: 'Foto Produk',
     kategori: 'Formulir',
     warna: 'yellow',
-    audio: 'Kolom Foto Produk. Pilih file gambar dari perangkat kamu. Format yang diterima adalah P-N-G, J-P-G, atau W-E-B-P. Foto ini akan tampil di halaman toko.',
+    audio: audioFoto,
     teks: 'Kolom Foto Produk. Pilih file gambar dari perangkat kamu. Format yang diterima adalah P-N-G, J-P-G, atau W-E-B-P. Foto ini akan tampil di halaman toko.',
   },
   {
@@ -140,7 +167,7 @@ const PIKTOGRAM_DATA = [
     label: 'Deskripsi',
     kategori: 'Formulir',
     warna: 'slate',
-    audio: 'Kolom Deskripsi Produk. Tulis keterangan singkat tentang produk ini. Jelaskan bahan, ukuran, atau keunggulan produk agar pembeli tertarik.',
+    audio: audioDeskripsi,
     teks: 'Kolom Deskripsi Produk. Tulis keterangan singkat tentang produk ini. Jelaskan bahan, ukuran, atau keunggulan produk agar pembeli tertarik.',
   },
   {
@@ -149,7 +176,7 @@ const PIKTOGRAM_DATA = [
     label: 'Simpan',
     kategori: 'Formulir',
     warna: 'darkblue',
-    audio: 'Tombol Simpan. Setelah mengisi semua kolom, tekan tombol ini untuk menyimpan produk ke dalam toko.',
+    audio: audioSimpan,
     teks: 'Tombol Simpan. Setelah mengisi semua kolom, tekan tombol ini untuk menyimpan produk ke dalam toko.',
   },
   {
@@ -158,7 +185,7 @@ const PIKTOGRAM_DATA = [
     label: 'Batal',
     kategori: 'Formulir',
     warna: 'gray',
-    audio: 'Tombol Batal. Tekan tombol ini untuk membatalkan pengisian formulir dan kembali ke halaman daftar produk.',
+    audio: audioBatal,
     teks: 'Tombol Batal. Tekan tombol ini untuk membatalkan pengisian formulir dan kembali ke halaman daftar produk.',
   },
 
@@ -169,7 +196,7 @@ const PIKTOGRAM_DATA = [
     label: 'Cari Produk',
     kategori: 'Pencarian',
     warna: 'indigo',
-    audio: 'Kolom Cari Produk. Ketikkan nama produk atau kategori yang ingin kamu temukan. Hasil pencarian akan langsung muncul di daftar produk di bawah.',
+    audio: audioCari,
     teks: 'Kolom Cari Produk. Ketikkan nama produk atau kategori yang ingin kamu temukan. Hasil pencarian akan langsung muncul di daftar produk di bawah.',
   },
 
@@ -180,7 +207,7 @@ const PIKTOGRAM_DATA = [
     label: 'Nomor WhatsApp',
     kategori: 'WhatsApp',
     warna: 'emerald',
-    audio: 'Pengaturan Nomor WhatsApp Toko. Di sini kamu bisa mengubah nomor handphone WhatsApp toko. Pembeli akan mengirim pesan ke nomor ini saat mereka memesan produk.',
+    audio: audioWhatsapp,
     teks: 'Pengaturan Nomor WhatsApp Toko. Di sini kamu bisa mengubah nomor handphone WhatsApp toko. Pembeli akan mengirim pesan ke nomor ini saat mereka memesan produk.',
   },
   {
@@ -189,7 +216,7 @@ const PIKTOGRAM_DATA = [
     label: 'Simpan Nomor WA',
     kategori: 'WhatsApp',
     warna: 'emerald',
-    audio: 'Tombol Simpan Nomor WhatsApp. Setelah memasukkan nomor baru, tekan tombol ini untuk menyimpan perubahan nomor WhatsApp toko.',
+    audio: audioSimpanWa,
     teks: 'Tombol Simpan Nomor WhatsApp. Setelah memasukkan nomor baru, tekan tombol ini untuk menyimpan perubahan nomor WhatsApp toko.',
   },
   {
@@ -198,7 +225,7 @@ const PIKTOGRAM_DATA = [
     label: 'Tersimpan!',
     kategori: 'WhatsApp',
     warna: 'green',
-    audio: 'Tersimpan! Nomor WhatsApp toko sudah berhasil diperbarui. Pembeli sekarang akan diarahkan ke nomor yang baru.',
+    audio: audioTersimpan,
     teks: 'Tersimpan! Nomor WhatsApp toko sudah berhasil diperbarui. Pembeli sekarang akan diarahkan ke nomor yang baru.',
   },
 
@@ -209,7 +236,7 @@ const PIKTOGRAM_DATA = [
     label: 'Memuat...',
     kategori: 'Status',
     warna: 'amber',
-    audio: 'Sedang memuat data produk. Mohon tunggu sebentar, sistem sedang mengambil data dari server.',
+    audio: audioLoading,
     teks: 'Sedang memuat data produk. Mohon tunggu sebentar, sistem sedang mengambil data dari server.',
   },
   {
@@ -218,7 +245,7 @@ const PIKTOGRAM_DATA = [
     label: 'Gambar Produk',
     kategori: 'Status',
     warna: 'purple',
-    audio: 'Kolom Gambar Produk. Ini menampilkan foto dari setiap produk yang ada di toko.',
+    audio: audioGambarProduk,
     teks: 'Kolom Gambar Produk. Ini menampilkan foto dari setiap produk yang ada di toko.',
   },
   {
@@ -227,7 +254,7 @@ const PIKTOGRAM_DATA = [
     label: 'Aksi / Tombol',
     kategori: 'Status',
     warna: 'gray',
-    audio: 'Kolom Aksi. Di kolom ini terdapat tombol Ubah dan tombol Hapus untuk mengatur setiap produk.',
+    audio: audioAksi,
     teks: 'Kolom Aksi. Di kolom ini terdapat tombol Ubah dan tombol Hapus untuk mengatur setiap produk.',
   },
   {
@@ -236,7 +263,7 @@ const PIKTOGRAM_DATA = [
     label: 'Akun Admin',
     kategori: 'Status',
     warna: 'indigo',
-    audio: 'Akun Admin. Ini menampilkan alamat email yang sedang digunakan untuk masuk sebagai admin.',
+    audio: audioProfilAdmin,
     teks: 'Akun Admin. Ini menampilkan alamat email yang sedang digunakan untuk masuk sebagai admin.',
   },
   {
@@ -245,7 +272,8 @@ const PIKTOGRAM_DATA = [
     label: 'Foto Dipilih!',
     kategori: 'Status',
     warna: 'green',
-    audio: 'Foto berhasil dipilih! Foto produk sudah siap. Ini adalah foto yang akan tampil di halaman toko.',
+    audio: audioFotoDipilih,
+    teks: 'Foto berhasil dipilih! Foto produk sudah siap. Ini adalah foto yang akan tampil di halaman toko.',
   },
   {
     id: 'toko-header',
@@ -253,7 +281,8 @@ const PIKTOGRAM_DATA = [
     label: 'Toko Sobat Piko',
     kategori: 'Status',
     warna: 'violet',
-    audio: 'Selamat datang di Toko Sobat Piko. Ini adalah toko online untuk produk-produk karya siswa berkebutuhan khusus.',
+    audio: audioTokoHeader,
+    teks: 'Selamat datang di Toko Sobat Piko. Ini adalah toko online untuk produk-produk karya siswa berkebutuhan khusus.',
   },
 ];
 
@@ -377,12 +406,8 @@ export default function PiktogramAudio() {
 
   const filtered = PIKTOGRAM_DATA.filter(item => {
     const matchKat = activeKategori === 'Semua' || item.kategori === activeKategori;
-    // Hanya cari teks jika audio adalah string teks (bukan file path)
-    const audioText = typeof item.audio === 'string' && !item.audio.match(/\.(ogg|mp3|wav|m4a|aac|webm)$/i)
-      ? item.audio : '';
-    const matchQ =
-      item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      audioText.toLowerCase().includes(searchQuery.toLowerCase());
+    const searchText = (item.label + ' ' + (item.teks || '')).toLowerCase();
+    const matchQ = searchText.includes(searchQuery.toLowerCase());
     return matchKat && matchQ;
   });
 
@@ -505,7 +530,7 @@ export default function PiktogramAudio() {
               <button
                 key={item.id}
                 onClick={() => playAudio(item)}
-                title={`▶ ${item.label}\n\n"${item.teks || item.audio}"`}
+                title={`▶ ${item.label}\n\n"${item.teks || ''}"`}
                 style={{
                   ...S.card,
                   backgroundColor: w.bg,
@@ -559,7 +584,7 @@ export default function PiktogramAudio() {
             <span style={{ fontSize: 28 }}>{lastPlayed.emoji}</span>
             <div>
               <p style={S.scriptLabel}>{lastPlayed.label}</p>
-              <p style={S.scriptText}>"{lastPlayed.teks || lastPlayed.audio}"</p>
+              <p style={S.scriptText}>"{lastPlayed.teks || ''}"</p>
             </div>
           </div>
         </div>
@@ -588,7 +613,7 @@ export default function PiktogramAudio() {
                     {playingId === item.id ? '⏸' : '▶'}
                   </button>
                 </div>
-                <p style={S.scriptBody}>{item.teks || item.audio}</p>
+                <p style={S.scriptBody}>{item.teks || ''}</p>
               </div>
             );
           })}
